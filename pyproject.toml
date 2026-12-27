@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "libreoffice-studio-mcp"
+version = "0.1.0"
+description = "Token-efficient Model Context Protocol (MCP) server for LibreOffice headless conversion, document creation, and OOXML inspection"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Yashkumar Navadiya"}]
+keywords = ["libreoffice", "mcp", "docx", "pdf", "xlsx", "pptx", "office", "automation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Office Suites",
+]
+dependencies = []
+
+[project.scripts]
+libreoffice-studio-mcp = "libreoffice_mcp.server:main"
+libreoffice-mcp = "libreoffice_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
