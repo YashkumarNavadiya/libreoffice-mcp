@@ -24,5 +24,10 @@ dependencies = []
 libreoffice-studio-mcp = "libreoffice_mcp.server:main"
 libreoffice-mcp = "libreoffice_mcp.server:main"
 
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/libreoffice-mcp"
+Repository = "https://github.com/YashkumarNavadiya/libreoffice-mcp"
+Issues = "https://github.com/YashkumarNavadiya/libreoffice-mcp/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
