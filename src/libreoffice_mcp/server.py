@@ -28,45 +28,102 @@ CONVERT_FORMATS = {
 }
 
 
-def _tool(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
-    schema: dict[str, Any] = {"type": "object", "properties": properties}
-    if required:
-        schema["required"] = required
-    return {"name": name, "description": description, "inputSchema": schema}
-
-
 TOOLS: list[dict[str, Any]] = [
-    _tool("libreoffice_status", "Check LibreOffice (soffice/libreoffice) availability and version", {}),
-    _tool(
-        "libreoffice_convert",
-        "Headless conversion: to_pdf, to_docx, to_odt, to_xlsx, to_ods, to_pptx, to_html, to_png, to_txt",
-        {
-            "action": {"type": "string", "enum": list(CONVERT_FORMATS.keys())},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "libreoffice_document",
-        "Create & inspect docs: create_document, create_spreadsheet_csv, inspect_ooxml",
-        {
-            "action": {"type": "string", "enum": ["create_document", "create_spreadsheet_csv", "inspect_ooxml"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "libreoffice_batch",
-        "Execute multiple libreoffice_convert or libreoffice_document steps in one MCP call",
-        {"steps": {"type": "array", "items": {"type": "object"}}},
-        ["steps"],
-    ),
-    _tool(
-        "libreoffice_launch_gui",
-        "Open a document, spreadsheet, or presentation in LibreOffice GUI",
-        {"file_path": {"type": "string"}},
-        ["file_path"],
-    ),
+    {
+        "name": "libreoffice_status",
+        "description": "Check LibreOffice (soffice/libreoffice) availability and version",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "libreoffice_convert",
+        "description": "Headless conversion: to_pdf, to_docx, to_odt, to_xlsx, to_ods, to_pptx, to_html, to_png, to_txt",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "to_pdf",
+                        "to_docx",
+                        "to_odt",
+                        "to_xlsx",
+                        "to_ods",
+                        "to_pptx",
+                        "to_html",
+                        "to_png",
+                        "to_txt"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "libreoffice_document",
+        "description": "Create & inspect docs: create_document, create_spreadsheet_csv, inspect_ooxml",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "create_document",
+                        "create_spreadsheet_csv",
+                        "inspect_ooxml"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "libreoffice_batch",
+        "description": "Execute multiple libreoffice_convert or libreoffice_document steps in one MCP call",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            },
+            "required": [
+                "steps"
+            ]
+        }
+    },
+    {
+        "name": "libreoffice_launch_gui",
+        "description": "Open a document, spreadsheet, or presentation in LibreOffice GUI",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "file_path"
+            ]
+        }
+    }
 ]
 
 PROMPTS: list[dict[str, Any]] = [
