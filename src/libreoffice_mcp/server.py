@@ -351,7 +351,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}, "prompts": {}, "resources": {}},
-                "serverInfo": {"name": "libreoffice-mcp", "version": "0.1.0"},
+                "serverInfo": {"name": "libreoffice-mcp", "version": "0.2.0"},
             },
         }
     if method == "tools/list":
